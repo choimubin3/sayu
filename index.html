@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>SAYU — 사유 · A SCENT OF YOUR OWN REASON</title>
-<meta name="description" content="SAYU(사유) — 향수 이름을 몰라도 괜찮아요. 네 가지 질문으로 당신의 분위기에 맞는 향을 찾는 향 아카이브." />
-<meta property="og:title" content="SAYU — LESS INFORMATION. MORE FEELING." />
-<meta property="og:description" content="향수 이름 없이, 분위기로 향을 찾는 30초의 아카이브." />
+<title>SAYU · 사유 — 나의 향수 찾기</title>
+<meta name="description" content="SAYU(사유) — 향수 이름을 몰라도 괜찮아요. 몇 가지 질문으로 당신의 분위기에 맞는 향을 찾아드립니다." />
+<meta property="og:title" content="SAYU · 사유 — 나의 향수 찾기" />
+<meta property="og:description" content="향수 이름 없이, 분위기로 향을 찾는 30초. 네 가지 질문으로 나의 향수를 찾아보세요." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,35 +40,37 @@
   .eyebrow{font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; line-height:1.5;}
 
   /* ============ HEADER ============ */
-  .site-head{position:fixed; top:0; left:0; right:0; z-index:60; color:#fff; border-bottom:1px solid transparent; transition:background-color .3s ease, color .3s ease, border-color .3s ease;}
-  .site-head.is-solid{background:#fff; color:#000; border-bottom-color:var(--line);}
+  .site-head{position:fixed; top:0; left:0; right:0; z-index:60; background:rgba(255,255,255,.93); -webkit-backdrop-filter:saturate(180%) blur(12px); backdrop-filter:saturate(180%) blur(12px); color:#000; border-bottom:1px solid var(--line);}
   .head-inner{max-width:1495px; margin:0 auto; padding:0 var(--pad); height:68px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
-  .brand{font-family:var(--serif); font-size:22px; font-weight:500; letter-spacing:5px; text-transform:uppercase; line-height:1;}
-  .nav{display:flex; align-items:center; gap:clamp(14px,2.4vw,36px);}
-  .nav a{font-size:11px; font-weight:400; letter-spacing:2.4px; text-transform:uppercase; padding:6px 0; border-bottom:1px solid transparent; transition:border-color .2s ease;}
+  .brand{display:inline-flex; align-items:baseline; gap:9px; font-family:var(--serif); font-size:22px; font-weight:500; letter-spacing:5px; text-transform:uppercase; line-height:1;}
+  .brand__ko{font-family:var(--sans); font-size:11px; font-weight:400; letter-spacing:.2em; color:#6B655C;}
+  .nav{display:flex; align-items:center; gap:clamp(16px,2.4vw,34px);}
+  .nav a{font-size:12px; font-weight:300; letter-spacing:.1em; color:#111; padding:6px 0; border-bottom:1px solid transparent; transition:border-color .2s ease;}
   .nav a:hover{border-bottom-color:currentColor;}
   @media (max-width:620px){
     .head-inner{height:58px;}
-    .brand{font-size:18px; letter-spacing:4px;}
-    .nav{gap:14px;}
-    .nav a{font-size:10px; letter-spacing:1.8px;}
+    .brand{font-size:18px; letter-spacing:4px; gap:7px;}
+    .brand__ko{font-size:10px;}
+    .nav{gap:16px;}
+    .nav a{font-size:11.5px;}
     .nav a[href="#journal"]{display:none;}
   }
 
   /* ============ HERO ============ */
-  .hero{position:relative; min-height:100vh; height:100svh; max-height:1080px; color:#fff; overflow:hidden; background:#111;}
-  .hero__media{position:absolute; inset:0;}
-  .hero__media img{width:100%; height:100%; object-fit:cover; object-position:center 30%;}
-  .hero__scrim{position:absolute; inset:0; background:rgba(0,0,0,.22);}
-  .hero__inner{position:absolute; left:0; right:0; bottom:clamp(88px,14vh,150px); z-index:2;}
-  .hero__sub{font-size:11px; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,.82);}
-  .hero__title{font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,8.2vw,6.4rem); line-height:.98; letter-spacing:.01em; margin:22px 0 24px; text-transform:uppercase;}
-  .hero__lede{font-size:14px; font-weight:300; color:rgba(255,255,255,.92); max-width:420px; line-height:1.85; margin-bottom:34px; letter-spacing:.02em;}
-  .btn-line{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 34px; border:1px solid currentColor; background:transparent; font-size:11px; letter-spacing:3px; text-transform:uppercase; transition:background-color .25s ease, color .25s ease;}
-  .btn-line:hover{background:#fff; color:#000;}
-  .hero__foot{position:absolute; left:0; right:0; bottom:24px; z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none;}
-  .hero__rule{width:36px; height:1px; background:rgba(255,255,255,.8);}
-  .hero__cap{font-size:10px; letter-spacing:3px; color:rgba(255,255,255,.78); text-transform:uppercase; text-align:center; padding:0 16px;}
+  .hero{position:relative; display:flex; flex-direction:column; justify-content:center; min-height:100svh; padding:108px 0 96px; background:#F7F5F0; overflow:hidden;}
+  .hero__media{position:absolute; inset:0; z-index:0;}
+  .hero__media img{width:100%; height:100%; object-fit:cover; object-position:68% center;}
+  .hero__veil{position:absolute; inset:0; z-index:1; background:linear-gradient(96deg,#FFFFFF 3%,rgba(255,255,255,.94) 24%,rgba(255,255,255,.66) 42%,rgba(255,255,255,.16) 58%,rgba(255,255,255,0) 68%);}
+  .hero__inner{position:relative; z-index:2; width:100%;}
+  .hero__sub{font-size:11px; letter-spacing:.34em; color:#7A7369;}
+  .hero__title{font-family:var(--serif); font-weight:400; font-size:clamp(2.6rem,6.2vw,5.2rem); line-height:1.1; letter-spacing:-.02em; margin:20px 0 22px; color:#000; word-break:keep-all;}
+  .hero__lede{font-size:14px; font-weight:300; color:#3C3C3C; max-width:400px; line-height:1.95; margin-bottom:36px; letter-spacing:.01em; word-break:keep-all;}
+  .btn-line{display:inline-flex; align-items:center; justify-content:center; gap:10px; height:52px; padding:0 38px; border:1px solid #000; background:#fff; color:#000; font-size:12px; font-weight:400; letter-spacing:.14em; transition:background-color .25s ease, color .25s ease;}
+  .btn-line:hover{background:#000; color:#fff;}
+  .hero__note{margin-top:16px; font-size:11px; letter-spacing:.1em; color:#7A7369;}
+  .hero__foot{position:absolute; left:0; right:0; bottom:26px; z-index:2; display:flex; align-items:center; justify-content:center; gap:12px; pointer-events:none;}
+  .hero__rule{width:36px; height:1px; background:rgba(0,0,0,.3);}
+  .hero__cap{font-size:10px; letter-spacing:.24em; color:#7A7369; text-align:center; padding:0 16px;}
 
   /* ============ STATEMENT ============ */
   .statement{padding:clamp(80px,10vw,140px) 0; border-bottom:1px solid var(--line);}
@@ -197,8 +199,8 @@
   /* ============ FOOTER ============ */
   .site-foot{border-top:1px solid #000; padding:60px 0 46px;}
   .foot__brand{font-family:var(--serif); font-size:46px; letter-spacing:9px; line-height:1; text-transform:uppercase;}
-  .foot__tag{font-size:11px; letter-spacing:3px; color:var(--muted); margin-top:14px; text-transform:uppercase;}
-  .foot__mid{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:36px 0 28px; padding-top:24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+  .foot__tag{font-size:11px; letter-spacing:.16em; color:var(--muted); margin-top:14px;}
+  .foot__mid{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:36px 0 28px; padding-top:24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:.1em; color:var(--muted);}
   .foot__mid nav{display:flex; gap:22px;}
   .foot__mid a:hover{color:#000;}
   .foot__note{font-size:11px; color:var(--notice); line-height:1.8; max-width:640px;}
@@ -233,10 +235,20 @@
     .best__col{max-width:560px;}
     .about__grid{grid-template-columns:1fr;}
   }
-  @media (max-width:640px){
-    .hero{min-height:92vh; height:92svh;}
-    .hero__inner{bottom:84px;}
+  @media (max-width:700px){
+    .hero{min-height:0; padding:0; background:#fff; display:flex; flex-direction:column; justify-content:flex-start;}
+    .hero__inner{order:1; padding-top:98px; padding-bottom:34px;}
+    .hero__media{order:2; position:relative; inset:auto; width:100%; aspect-ratio:4/3; height:auto;}
+    .hero__media img{object-position:78% center;}
+    .hero__veil{display:none;}
+    .hero__foot{order:3; position:static; margin-top:26px; padding-bottom:30px;}
+    .hero__title{font-size:clamp(2.1rem,9.2vw,2.9rem); margin:16px 0 18px;}
     .hero__lede{font-size:13px; margin-bottom:28px;}
+    .hero__lede br{display:none;}
+    .btn-line{height:50px; padding:0 28px; font-size:11.5px;}
+    .hero__note{margin-top:14px;}
+  }
+  @media (max-width:640px){
     .statement__meta{letter-spacing:2px;}
     .also__grid{grid-template-columns:1fr; gap:44px;}
     .also__img{max-width:100%;}
@@ -260,11 +272,11 @@
 
 <header class="site-head" id="siteHead">
   <div class="head-inner">
-    <a class="brand" href="#top" aria-label="SAYU 홈">SAYU</a>
+    <a class="brand" href="#top" aria-label="SAYU 홈">SAYU<span class="brand__ko">사유</span></a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#test">SCENT TEST</a>
-      <a href="#journal">JOURNAL</a>
-      <a href="#about">ABOUT</a>
+      <a href="#test">향수 찾기</a>
+      <a href="#journal">저널</a>
+      <a href="#about">소개</a>
     </nav>
   </div>
 </header>
@@ -274,15 +286,16 @@
   <!-- ============ HERO ============ -->
   <section class="hero" id="top" aria-label="SAYU 소개">
     <div class="hero__media">
-      <img src="assets/hero.jpg" alt="안개 속 검은 코트의 인물과 바람에 날리는 천 — SAYU 캠페인 이미지" />
+      <img src="assets/hero.jpg" alt="밝은 스톤과 리넨 위에 놓인 투명한 향수 보틀 — SAYU 캠페인 이미지" fetchpriority="high" />
     </div>
-    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
     <div class="hero__inner">
       <div class="wrap">
-        <p class="hero__sub">사유 · A SCENT OF YOUR OWN REASON</p>
-        <h1 class="hero__title">LESS INFORMATION.<br />MORE FEELING.</h1>
-        <p class="hero__lede">향수 이름을 몰라도 괜찮아요.<br />당신의 분위기로 향을 찾습니다.</p>
-        <a class="btn-line" href="#test">FIND YOUR SCENT</a>
+        <p class="hero__sub">사유 · SCENT ARCHIVE</p>
+        <h1 class="hero__title">나의 향수 찾기</h1>
+        <p class="hero__lede">향수 이름을 몰라도 괜찮아요. 몇 가지 질문으로<br />당신의 분위기에 맞는 향을 찾아드립니다.</p>
+        <a class="btn-line" href="#test">나의 향수 찾기 →</a>
+        <p class="hero__note">30초 · 네 가지 질문 · 가입 없이</p>
       </div>
     </div>
     <div class="hero__foot" aria-hidden="true">
@@ -306,7 +319,7 @@
     <div class="wrap">
       <div class="test-head">
         <p class="eyebrow">01 — SCENT TEST</p>
-        <h2 class="test-title">FIND YOUR SCENT</h2>
+        <h2 class="test-title">나의 향수 찾기</h2>
         <p class="test-sub">네 가지 질문, 약 30초. 향수 이름은 하나도 몰라도 됩니다.</p>
       </div>
       <div class="quiz" id="quiz">
@@ -334,10 +347,10 @@
       </figure>
       <div class="about__col">
         <p class="eyebrow">ABOUT SAYU</p>
-        <h2 class="about__title">향수의 이름보다,<br />그날의 기분을 먼저 묻습니다.</h2>
-        <p>SAYU(사유)는 향수를 처음 접하는 사람을 위한 향 아카이브입니다. 어렵게 느껴지는 이름과 설명 대신, 지금의 분위기와 상황, 피하고 싶은 느낌만으로 자신에게 맞는 향을 찾도록 돕습니다.</p>
-        <p>지금은 열네 가지 향을 조용히 큐레이션하고 있지만, 앞으로는 옷과 뷰티, 일상의 감각까지 담는 라이프스타일 아카이브로 넓혀 갑니다. 언젠가는 직접 향을 블렌딩해 보는 DIY 키트와 작은 공방의 경험까지, ‘사유의 향’을 손에 쥘 수 있는 형태로 이어가고 싶습니다.</p>
-        <p>정보는 줄이고, 느낌은 더합니다.</p>
+        <h2 class="about__title">향수의 이름보다,<br />당신이라는 사람을 먼저 묻습니다.</h2>
+        <p>SAYU(사유)는 어렵게만 느껴지던 향의 세계에서, 온전히 자신만의 향을 찾을 수 있도록 조용히 돕습니다. 복잡한 노트나 브랜드의 이름 대신, 지금 머물고 싶은 분위기와 계절, 피하고 싶은 느낌을 따라가다 보면 비로소 어울리는 한 병과 마주하게 됩니다.</p>
+        <p>향은 보이지 않지만 가장 선명한 언어입니다. 스쳐 지나가는 잔향 하나가 말보다 먼저 당신이 어떤 사람인지, 어떤 결을 가진 존재인지를 조용히 들려줍니다. SAYU는 그 첫 번째 문장을 함께 찾습니다.</p>
+        <p>당신만의 사유로, 당신을 닳은 향을.</p>
         <p class="about__sign">SAYU — 사유 · A SCENT OF YOUR OWN REASON</p>
       </div>
     </div>
@@ -379,13 +392,13 @@
 <footer class="site-foot">
   <div class="wrap">
     <p class="foot__brand">SAYU</p>
-    <p class="foot__tag">LESS INFORMATION. MORE FEELING.</p>
+    <p class="foot__tag">정보는 줄이고, 느낌은 더합니다.</p>
     <div class="foot__mid">
-      <span>사유 · A SCENT OF YOUR OWN REASON</span>
+      <span>사유 · 나의 향수 찾기</span>
       <nav aria-label="푸터 메뉴">
-        <a href="#test">SCENT TEST</a>
-        <a href="#journal">JOURNAL</a>
-        <a href="#about">ABOUT</a>
+        <a href="#test">향수 찾기</a>
+        <a href="#journal">저널</a>
+        <a href="#about">소개</a>
       </nav>
     </div>
     <p class="foot__note">이 아카이브는 에디토리얼 큐레이션으로 운영되며, 연결된 외부 스토어를 통해 구매가 이루어질 경우 제휴 수수료를 제공받을 수 있습니다.</p>
@@ -655,13 +668,6 @@
   const modal = document.getElementById('modal');
   const modalBody = document.getElementById('modalBody');
   const modalClose = document.getElementById('modalClose');
-
-  /* ---------------- 헤더 스크롤 상태 ---------------- */
-  function onScroll(){
-    siteHead.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.72);
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  onScroll();
 
   /* ---------------- 질문 렌더 ---------------- */
   function selectionArray(key){
