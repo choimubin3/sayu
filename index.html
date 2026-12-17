@@ -127,8 +127,8 @@
   .result-sub{font-size:13px; line-height:1.95; max-width:580px;}
   .keywords{margin-top:20px; font-size:11px; font-weight:700; letter-spacing:3px; color:var(--muted);}
 
-  .best{display:grid; grid-template-columns:minmax(0,1.15fr) 440px; gap:clamp(28px,4vw,72px); align-items:start; margin-top:60px;}
-  .best__img{aspect-ratio:2/3; overflow:hidden; background:#F2F2F2;}
+  .best{display:grid; grid-template-columns:minmax(0,560px) minmax(0,440px); justify-content:space-between; gap:clamp(28px,4vw,72px); align-items:start; margin-top:60px;}
+  .best__img{aspect-ratio:4/5; overflow:hidden; background:#F2F2F2; max-width:560px;}
   .best__img img{width:100%; height:100%; object-fit:cover;}
   .best__col{max-width:440px; width:100%; padding-top:6px;}
   .alias{font-family:var(--serif); font-size:24px; font-weight:400; letter-spacing:3px; text-transform:uppercase; line-height:1.3; margin:14px 0 10px;}
@@ -145,7 +145,7 @@
   .btn-note{font-size:10px; letter-spacing:1.2px; color:var(--muted); margin-top:10px; line-height:1.7;}
 
   .also{margin-top:96px;}
-  .also__grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(22px,3vw,36px); margin-top:26px;}
+  .also__grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(22px,3vw,34px); margin-top:26px; max-width:760px;}
   .also__card{display:flex; flex-direction:column; align-items:flex-start;}
   .also__img{width:100%; aspect-ratio:2/3; overflow:hidden; background:#F2F2F2; margin-bottom:16px;}
   .also__img img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
@@ -800,7 +800,7 @@
 
       if (state.budget) {
         const bd = Math.abs(p.budget - state.budget);
-        s += bd === 0 ? 16 : (bd === 1 ? 6 : -10);
+        s += bd === 0 ? 26 : (bd === 1 ? 8 : -14);
       }
       if (state.season) {
         let match;
@@ -816,12 +816,22 @@
       return {p:p, score:s};
     }).sort(function(a, b){ return b.score - a.score; });
 
-    // 서로 다른 무드 이미지가 겹치지 않도록 우선 선택
+    // 점수 순서를 따르되, 근소한 차이(24점 이내)라면 무드 이미지가 겹치지 않는 쪽을 우선
     const chosen = [];
     for (let i = 0; i < scored.length && chosen.length < 3; i++) {
-      if (chosen.length === 0) { chosen.push(scored[i]); continue; }
-      const imgUsed = chosen.some(function(c){ return c.p.img === scored[i].p.img; });
-      if (!imgUsed) chosen.push(scored[i]);
+      const c = scored[i];
+      if (chosen.indexOf(c) >= 0) continue;
+      if (chosen.length === 0) { chosen.push(c); continue; }
+      const imgUsed = chosen.some(function(x){ return x.p.img === c.p.img; });
+      if (!imgUsed) { chosen.push(c); continue; }
+      let alt = null;
+      for (let j = i + 1; j < scored.length; j++) {
+        const a = scored[j];
+        if (chosen.indexOf(a) >= 0) continue;
+        if (a.score < c.score - 24) break;
+        if (!chosen.some(function(x){ return x.p.img === a.p.img; })) { alt = a; break; }
+      }
+      chosen.push(alt || c);
     }
     if (chosen.length < 3) {
       for (let i = 0; i < scored.length && chosen.length < 3; i++) {
