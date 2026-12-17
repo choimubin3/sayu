@@ -818,25 +818,19 @@
 
     // 점수 순서를 따르되, 근소한 차이(24점 이내)라면 무드 이미지가 겹치지 않는 쪽을 우선
     const chosen = [];
-    for (let i = 0; i < scored.length && chosen.length < 3; i++) {
-      const c = scored[i];
-      if (chosen.indexOf(c) >= 0) continue;
-      if (chosen.length === 0) { chosen.push(c); continue; }
-      const imgUsed = chosen.some(function(x){ return x.p.img === c.p.img; });
-      if (!imgUsed) { chosen.push(c); continue; }
-      let alt = null;
-      for (let j = i + 1; j < scored.length; j++) {
-        const a = scored[j];
-        if (chosen.indexOf(a) >= 0) continue;
-        if (a.score < c.score - 24) break;
-        if (!chosen.some(function(x){ return x.p.img === a.p.img; })) { alt = a; break; }
+    const remaining = scored.slice();
+    while (chosen.length < 3 && remaining.length) {
+      const top = remaining[0];
+      let pick = top;
+      if (chosen.length > 0 && chosen.some(function(x){ return x.p.img === top.p.img; })) {
+        for (let j = 1; j < remaining.length; j++) {
+          const a = remaining[j];
+          if (a.score < top.score - 24) break;
+          if (!chosen.some(function(x){ return x.p.img === a.p.img; })) { pick = a; break; }
+        }
       }
-      chosen.push(alt || c);
-    }
-    if (chosen.length < 3) {
-      for (let i = 0; i < scored.length && chosen.length < 3; i++) {
-        if (chosen.indexOf(scored[i]) < 0) chosen.push(scored[i]);
-      }
+      chosen.push(pick);
+      remaining.splice(remaining.indexOf(pick), 1);
     }
     return {picks: chosen.map(function(c){ return c.p; }), excluded: excluded, poolSize: pool.length, scores: scored};
   }
