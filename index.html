@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>SAYU — 사유 · A SCENT OF YOUR OWN REASON</title>
+<meta name="description" content="SAYU(사유) — 향수 이름을 몰라도 괜찮아요. 네 가지 질문으로 당신의 분위기에 맞는 향을 찾는 향 아카이브." />
+<meta property="og:title" content="SAYU — LESS INFORMATION. MORE FEELING." />
+<meta property="og:description" content="향수 이름 없이, 분위기로 향을 찾는 30초의 아카이브." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Cormorant+Garamond:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&family=Inter:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --ink:#000000;
+    --muted:#777777;
+    --notice:#767676;
+    --line:#E5E5E5;
+    --alert:#EA0303;
+    --serif:'Bodoni Moda','Noto Serif KR',Georgia,serif;
+    --display:'Cormorant Garamond','Noto Serif KR',Georgia,serif;
+    --sans:'Inter','Noto Sans KR',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --pad:clamp(20px,3vw,40px);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth; scroll-padding-top:70px; -webkit-text-size-adjust:100%;}
+  body{background:var(--bg); color:var(--ink); font-family:var(--sans); font-weight:300; font-size:14px; line-height:1.7; letter-spacing:.01em; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; overflow-x:hidden;}
+  img{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  button{font:inherit; color:inherit; background:none; border:0; cursor:pointer; text-align:left;}
+  [hidden]{display:none !important;}
+  :focus-visible{outline:1px solid #000; outline-offset:4px;}
+  ::selection{background:#000; color:#fff;}
+
+  .wrap{max-width:1495px; margin:0 auto; padding-left:var(--pad); padding-right:var(--pad);}
+
+  .eyebrow{font-size:11px; font-weight:700; letter-spacing:4px; text-transform:uppercase; line-height:1.5;}
+
+  /* ============ HEADER ============ */
+  .site-head{position:fixed; top:0; left:0; right:0; z-index:60; color:#fff; border-bottom:1px solid transparent; transition:background-color .3s ease, color .3s ease, border-color .3s ease;}
+  .site-head.is-solid{background:#fff; color:#000; border-bottom-color:var(--line);}
+  .head-inner{max-width:1495px; margin:0 auto; padding:0 var(--pad); height:68px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .brand{font-family:var(--serif); font-size:22px; font-weight:500; letter-spacing:5px; text-transform:uppercase; line-height:1;}
+  .nav{display:flex; align-items:center; gap:clamp(14px,2.4vw,36px);}
+  .nav a{font-size:11px; font-weight:400; letter-spacing:2.4px; text-transform:uppercase; padding:6px 0; border-bottom:1px solid transparent; transition:border-color .2s ease;}
+  .nav a:hover{border-bottom-color:currentColor;}
+  @media (max-width:620px){
+    .head-inner{height:58px;}
+    .brand{font-size:18px; letter-spacing:4px;}
+    .nav{gap:14px;}
+    .nav a{font-size:10px; letter-spacing:1.8px;}
+    .nav a[href="#journal"]{display:none;}
+  }
+
+  /* ============ HERO ============ */
+  .hero{position:relative; min-height:100vh; height:100svh; max-height:1080px; color:#fff; overflow:hidden; background:#111;}
+  .hero__media{position:absolute; inset:0;}
+  .hero__media img{width:100%; height:100%; object-fit:cover; object-position:center 30%;}
+  .hero__scrim{position:absolute; inset:0; background:rgba(0,0,0,.22);}
+  .hero__inner{position:absolute; left:0; right:0; bottom:clamp(88px,14vh,150px); z-index:2;}
+  .hero__sub{font-size:11px; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,.82);}
+  .hero__title{font-family:var(--display); font-weight:400; font-size:clamp(2.4rem,8.2vw,6.4rem); line-height:.98; letter-spacing:.01em; margin:22px 0 24px; text-transform:uppercase;}
+  .hero__lede{font-size:14px; font-weight:300; color:rgba(255,255,255,.92); max-width:420px; line-height:1.85; margin-bottom:34px; letter-spacing:.02em;}
+  .btn-line{display:inline-flex; align-items:center; justify-content:center; height:44px; padding:0 34px; border:1px solid currentColor; background:transparent; font-size:11px; letter-spacing:3px; text-transform:uppercase; transition:background-color .25s ease, color .25s ease;}
+  .btn-line:hover{background:#fff; color:#000;}
+  .hero__foot{position:absolute; left:0; right:0; bottom:24px; z-index:2; display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none;}
+  .hero__rule{width:36px; height:1px; background:rgba(255,255,255,.8);}
+  .hero__cap{font-size:10px; letter-spacing:3px; color:rgba(255,255,255,.78); text-transform:uppercase; text-align:center; padding:0 16px;}
+
+  /* ============ STATEMENT ============ */
+  .statement{padding:clamp(80px,10vw,140px) 0; border-bottom:1px solid var(--line);}
+  .statement__h{font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,40px); line-height:1.42; margin:22px 0 24px; max-width:900px; letter-spacing:-.01em;}
+  .statement__p{max-width:560px; font-size:13px; line-height:1.95;}
+  .statement__meta{margin-top:40px; font-size:11px; letter-spacing:3px; color:var(--muted); text-transform:uppercase;}
+
+  /* ============ SCENT TEST ============ */
+  .test-section{padding:clamp(80px,9vw,130px) 0;}
+  .test-head{max-width:640px; margin:0 auto;}
+  .test-title{font-family:var(--serif); font-weight:400; font-size:clamp(30px,4vw,46px); letter-spacing:.03em; margin:16px 0 12px; text-transform:uppercase;}
+  .test-sub{font-size:13px; color:var(--muted);}
+  .quiz{max-width:640px; margin:56px auto 0;}
+  .quiz__progress{position:relative; height:1px; background:var(--line); margin-bottom:20px;}
+  .quiz__progress span{position:absolute; left:0; top:0; bottom:0; width:25%; background:#000; transition:width .35s ease;}
+  .quiz__meta{display:flex; align-items:baseline; gap:6px; font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+  #stepNum{color:#000;}
+  .quiz__tag{margin-left:auto; font-size:10px; letter-spacing:3px;}
+  .quiz.is-avoid .quiz__tag{color:var(--alert);}
+  .quiz__body{animation:stepIn .32s ease both;}
+  @keyframes stepIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  .qtitle{font-family:var(--serif); font-weight:400; font-size:clamp(26px,3.1vw,34px); line-height:1.3; letter-spacing:-.01em; margin:26px 0 10px;}
+  .qhint{font-size:12px; color:var(--muted); letter-spacing:.02em; margin-bottom:34px;}
+  .opts{border-top:1px solid var(--line);}
+  .opt{position:relative; display:flex; width:100%; align-items:center; justify-content:space-between; gap:16px; min-height:58px; padding:11px 4px 11px 18px; border-bottom:1px solid var(--line); transition:border-color .25s ease, background-color .25s ease;}
+  .opt::before{content:""; position:absolute; left:0; top:0; bottom:0; width:1px; background:#000; opacity:0; transition:opacity .25s ease;}
+  .opt:hover{background:#FAFAFA;}
+  .opt.selected{border-bottom-color:#000;}
+  .opt.selected::before{opacity:1;}
+  .opt__main{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .opt__row{display:flex; align-items:baseline; gap:10px;}
+  .dot{display:inline-block; width:10px; flex:none; opacity:0; transform:translateX(-4px); transition:opacity .25s ease, transform .25s ease; line-height:1;}
+  .opt.selected .dot{opacity:1; transform:translateX(0);}
+  .opt__t{font-size:15px; font-weight:300; letter-spacing:.02em;}
+  .opt.selected .opt__t{font-weight:400;}
+  .opt__s{font-size:11px; color:var(--muted); padding-left:20px; letter-spacing:.01em;}
+  .opt__arrow{font-size:14px; color:var(--muted); flex:none; transition:transform .25s ease, color .25s ease;}
+  .opt.selected .opt__arrow{color:#000; transform:translateX(3px);}
+
+  .aux{margin-top:40px; display:grid; gap:20px;}
+  .aux__grp{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 18px;}
+  .aux__label{width:100%; font-size:10px; letter-spacing:2.6px; color:var(--muted); text-transform:uppercase;}
+  .aux__opt{font-size:12px; color:var(--muted); padding:2px 0; border-bottom:1px solid transparent; transition:color .2s ease, border-color .2s ease;}
+  .aux__opt:hover{color:#000;}
+  .aux__opt.selected{color:#000; border-bottom-color:#000;}
+
+  .step-nav{display:flex; justify-content:space-between; align-items:center; margin-top:44px;}
+  .text-btn{font-size:12px; letter-spacing:2.4px; text-transform:uppercase; padding:8px 0; border-bottom:1px solid #000; transition:opacity .2s ease;}
+  .text-btn:hover{opacity:.55;}
+  .text-btn[disabled]{opacity:.22; border-bottom-color:transparent; cursor:default;}
+
+  /* ============ RESULT ============ */
+  .result{padding:clamp(84px,8vw,120px) 0 clamp(60px,7vw,100px);}
+  .result-head{max-width:780px;}
+  .result-title{font-family:var(--serif); font-weight:400; font-size:clamp(30px,3.6vw,44px); line-height:1.28; margin:22px 0 14px; letter-spacing:-.01em;}
+  .result-sub{font-size:13px; line-height:1.95; max-width:580px;}
+  .keywords{margin-top:20px; font-size:11px; font-weight:700; letter-spacing:3px; color:var(--muted);}
+
+  .best{display:grid; grid-template-columns:minmax(0,1.15fr) 440px; gap:clamp(28px,4vw,72px); align-items:start; margin-top:60px;}
+  .best__img{aspect-ratio:2/3; overflow:hidden; background:#F2F2F2;}
+  .best__img img{width:100%; height:100%; object-fit:cover;}
+  .best__col{max-width:440px; width:100%; padding-top:6px;}
+  .alias{font-family:var(--serif); font-size:24px; font-weight:400; letter-spacing:3px; text-transform:uppercase; line-height:1.3; margin:14px 0 10px;}
+  .pbrand{font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-bottom:4px;}
+  .pname{font-size:18px; font-weight:300; letter-spacing:1.8px; text-transform:uppercase; line-height:1.4; margin-bottom:4px;}
+  .hair{height:1px; border:0; background:var(--line); margin:22px 0;}
+  .feeling{font-size:13px; font-weight:300; line-height:1.85;}
+  .spec{display:flex; justify-content:space-between; align-items:baseline; gap:18px; font-size:12px; margin-top:14px;}
+  .spec span{font-size:10px; letter-spacing:2.4px; color:var(--muted); text-transform:uppercase; flex:none;}
+  .spec b{font-weight:300; text-align:right;}
+  .spec + .spec{margin-top:8px;}
+  .btn-buy{display:inline-flex; align-items:center; justify-content:center; width:100%; height:44px; margin-top:30px; padding:0 24px; border:1px solid #000; background:#fff; color:#000; font-size:12px; font-weight:400; letter-spacing:3px; transition:background-color .25s ease, color .25s ease;}
+  .btn-buy:hover{background:#000; color:#fff;}
+  .btn-note{font-size:10px; letter-spacing:1.2px; color:var(--muted); margin-top:10px; line-height:1.7;}
+
+  .also{margin-top:96px;}
+  .also__grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:clamp(22px,3vw,36px); margin-top:26px;}
+  .also__card{display:flex; flex-direction:column; align-items:flex-start;}
+  .also__img{width:100%; aspect-ratio:2/3; overflow:hidden; background:#F2F2F2; margin-bottom:16px;}
+  .also__img img{width:100%; height:100%; object-fit:cover; transition:transform .6s ease;}
+  .also__card:hover .also__img img{transform:scale(1.02);}
+  .also__num{margin-bottom:8px; color:var(--muted);}
+  .alias--sm{font-size:18px; margin:0 0 8px; letter-spacing:2px;}
+  .pname--sm{font-size:15px; letter-spacing:1.4px;}
+  .feeling--sm{font-size:12px; line-height:1.8; margin-top:10px; color:#222;}
+  .price-sm{font-size:12px; margin-top:8px; letter-spacing:.04em;}
+  .link-btn{display:inline-block; margin-top:16px; font-size:11px; letter-spacing:2.2px; text-transform:uppercase; padding-bottom:3px; border-bottom:1px solid #000; transition:opacity .2s ease;}
+  .link-btn:hover{opacity:.55;}
+  .link-btn--block{margin-top:26px;}
+
+  .avoid-box{margin-top:88px; border:1px solid var(--line); padding:24px clamp(18px,2.4vw,28px);}
+  .avoid-head{display:flex; align-items:center; gap:10px; margin-bottom:14px;}
+  .avoid-mark{width:6px; height:6px; background:var(--alert); display:inline-block; flex:none;}
+  .avoid-state{margin-left:auto; font-size:10px; letter-spacing:2.4px; color:var(--muted);}
+  .avoid-selected{font-size:13px; line-height:1.8;}
+  .avoid-excluded{margin-top:8px; font-size:11px; letter-spacing:1.4px; color:var(--muted); line-height:1.8;}
+  .avoid-excluded.is-active{color:#000;}
+
+  .result-actions{margin-top:46px;}
+  .affiliate{margin-top:44px; padding-top:20px; border-top:1px solid var(--line); font-size:11px; color:var(--notice); letter-spacing:.01em; line-height:1.8; max-width:820px;}
+
+  .reveal{opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+
+  /* ============ ABOUT ============ */
+  .about{padding:clamp(80px,9vw,130px) 0; border-top:1px solid var(--line);}
+  .about__grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(28px,5vw,90px); align-items:center;}
+  .about__img{aspect-ratio:3/2; overflow:hidden; background:#F2F2F2;}
+  .about__img img{width:100%; height:100%; object-fit:cover;}
+  .about__title{font-family:var(--serif); font-weight:400; font-size:clamp(26px,2.8vw,36px); line-height:1.42; margin:20px 0 26px;}
+  .about__col p{font-size:13px; line-height:1.98; margin-bottom:16px; max-width:540px;}
+  .about__sign{font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); margin-top:26px;}
+
+  /* ============ JOURNAL ============ */
+  .journal{padding:clamp(70px,8vw,110px) 0; border-top:1px solid var(--line);}
+  .journal__title{font-family:var(--serif); font-weight:400; font-size:clamp(26px,3vw,38px); margin:16px 0 34px;}
+  .journal__list{list-style:none; border-top:1px solid #000;}
+  .journal__row{display:flex; align-items:center; gap:24px; width:100%; padding:24px 4px; border-bottom:1px solid var(--line); transition:background-color .2s ease;}
+  .journal__row:hover{background:#FAFAFA;}
+  .jnum{font-size:11px; letter-spacing:2px; color:var(--muted); width:28px; flex:none;}
+  .jmeta{display:flex; flex-direction:column; gap:5px; flex:1; min-width:0;}
+  .jdate{font-size:11px; letter-spacing:2px; color:var(--muted);}
+  .jtitle{font-family:var(--serif); font-size:clamp(17px,1.8vw,22px); line-height:1.45; letter-spacing:-.01em;}
+  .jarrow{font-size:14px; color:var(--muted); flex:none;}
+
+  /* ============ FOOTER ============ */
+  .site-foot{border-top:1px solid #000; padding:60px 0 46px;}
+  .foot__brand{font-family:var(--serif); font-size:46px; letter-spacing:9px; line-height:1; text-transform:uppercase;}
+  .foot__tag{font-size:11px; letter-spacing:3px; color:var(--muted); margin-top:14px; text-transform:uppercase;}
+  .foot__mid{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; margin:36px 0 28px; padding-top:24px; border-top:1px solid var(--line); font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+  .foot__mid nav{display:flex; gap:22px;}
+  .foot__mid a:hover{color:#000;}
+  .foot__note{font-size:11px; color:var(--notice); line-height:1.8; max-width:640px;}
+  .foot__copy{margin-top:18px; font-size:10px; letter-spacing:2px; color:var(--muted);}
+
+  /* ============ MODAL ============ */
+  .modal{position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.55); display:flex; align-items:center; justify-content:center; padding:20px;}
+  .modal__panel{background:#fff; width:min(820px,100%); max-height:88vh; overflow-y:auto; position:relative; padding:clamp(24px,4vw,48px); border:1px solid var(--line);}
+  .modal__close{position:sticky; top:0; float:right; background:#fff; padding:4px 0 8px 14px; font-size:11px; letter-spacing:2.2px; z-index:2;}
+  .modal__close:hover{opacity:.55;}
+
+  .m-detail{display:grid; grid-template-columns:240px minmax(0,1fr); gap:clamp(22px,3.4vw,40px); align-items:start;}
+  .m-img{aspect-ratio:2/3; overflow:hidden; background:#F2F2F2;}
+  .m-img img{width:100%; height:100%; object-fit:cover;}
+  .m-title{font-family:var(--serif); font-size:clamp(24px,2.6vw,32px); font-weight:400; letter-spacing:2px; text-transform:uppercase; line-height:1.3; margin:8px 0 2px;}
+  .m-specs{margin-top:20px; display:grid; gap:8px;}
+  .m-specs p{display:flex; justify-content:space-between; gap:16px; align-items:baseline; font-size:12px; border-bottom:1px solid var(--line); padding-bottom:8px;}
+  .m-specs span{font-size:10px; letter-spacing:2.2px; color:var(--muted); text-transform:uppercase; flex:none;}
+  .m-specs b{font-weight:300; text-align:right;}
+  .m-feeling{font-size:13px; line-height:1.9;}
+
+  .m-article .eyebrow{color:var(--muted);}
+  .m-article h3{font-family:var(--serif); font-size:clamp(24px,2.8vw,34px); font-weight:400; line-height:1.4; margin:16px 0 8px; letter-spacing:-.01em;}
+  .m-article .m-date{font-size:11px; letter-spacing:2px; color:var(--muted);}
+  .m-article .hair{margin:24px 0;}
+  .m-article p.body-p{font-size:14px; line-height:2; margin-bottom:16px; max-width:640px;}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:980px){
+    .best{grid-template-columns:1fr; gap:32px;}
+    .best__img{max-width:520px;}
+    .best__col{max-width:560px;}
+    .about__grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .hero{min-height:92vh; height:92svh;}
+    .hero__inner{bottom:84px;}
+    .hero__lede{font-size:13px; margin-bottom:28px;}
+    .statement__meta{letter-spacing:2px;}
+    .also__grid{grid-template-columns:1fr; gap:44px;}
+    .also__img{max-width:100%;}
+    .opt{min-height:58px; padding-left:14px;}
+    .opt__s{padding-left:20px;}
+    .m-detail{grid-template-columns:1fr;}
+    .m-img{max-width:260px;}
+    .modal{padding:10px;}
+    .modal__panel{max-height:92vh;}
+    .foot__brand{font-size:36px; letter-spacing:7px;}
+    .journal__row{gap:14px; padding:20px 2px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none !important; transition:none !important;}
+    .reveal{opacity:1 !important; transform:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head" id="siteHead">
+  <div class="head-inner">
+    <a class="brand" href="#top" aria-label="SAYU 홈">SAYU</a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#test">SCENT TEST</a>
+      <a href="#journal">JOURNAL</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top" aria-label="SAYU 소개">
+    <div class="hero__media">
+      <img src="assets/hero.jpg" alt="안개 속 검은 코트의 인물과 바람에 날리는 천 — SAYU 캠페인 이미지" />
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <div class="wrap">
+        <p class="hero__sub">사유 · A SCENT OF YOUR OWN REASON</p>
+        <h1 class="hero__title">LESS INFORMATION.<br />MORE FEELING.</h1>
+        <p class="hero__lede">향수 이름을 몰라도 괜찮아요.<br />당신의 분위기로 향을 찾습니다.</p>
+        <a class="btn-line" href="#test">FIND YOUR SCENT</a>
+      </div>
+    </div>
+    <div class="hero__foot" aria-hidden="true">
+      <span class="hero__rule"></span>
+      <span class="hero__cap">SAYU — ARCHIVE OF PERSONAL SCENT · VOL. 01</span>
+    </div>
+  </section>
+
+  <!-- ============ STATEMENT ============ -->
+  <section class="statement" aria-label="SAYU 선언">
+    <div class="wrap">
+      <p class="eyebrow">SAYU · SCENT ARCHIVE</p>
+      <h2 class="statement__h">향수 이름을 몰라도 괜찮습니다.<br />느낌은 당신이 이미 알고 있으니까요.</h2>
+      <p class="statement__p">네 가지 질문, 30초. 분위기와 무게감, 상황, 그리고 피하고 싶은 느낌만 알려주시면 어울리는 향 세 가지를 조용히 골라드립니다.</p>
+      <p class="statement__meta">01 — MOOD · 02 — WEIGHT · 03 — OCCASION · 04 — AVOID</p>
+    </div>
+  </section>
+
+  <!-- ============ SCENT TEST ============ -->
+  <section class="test-section" id="test" aria-label="향 찾기 질문">
+    <div class="wrap">
+      <div class="test-head">
+        <p class="eyebrow">01 — SCENT TEST</p>
+        <h2 class="test-title">FIND YOUR SCENT</h2>
+        <p class="test-sub">네 가지 질문, 약 30초. 향수 이름은 하나도 몰라도 됩니다.</p>
+      </div>
+      <div class="quiz" id="quiz">
+        <div class="quiz__progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="quiz__meta"><span id="stepNum">01</span><span>/ 04</span><span class="quiz__tag" id="stepTag">MOOD</span></div>
+        <div class="quiz__body" id="stepBody"></div>
+        <div class="step-nav">
+          <button type="button" class="text-btn" id="prevBtn">← 이전</button>
+          <button type="button" class="text-btn" id="nextBtn">다음 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="result" id="result" hidden aria-label="추천 결과">
+    <div class="wrap" id="resultBody"></div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about" aria-label="SAYU 소개">
+    <div class="wrap about__grid">
+      <figure class="about__img">
+        <img src="assets/atelier.jpg" alt="빈 유리병과 마른 식물, 리넨 천이 놓인 흑백 아틀리에 작업대" loading="lazy" />
+      </figure>
+      <div class="about__col">
+        <p class="eyebrow">ABOUT SAYU</p>
+        <h2 class="about__title">향수의 이름보다,<br />그날의 기분을 먼저 묻습니다.</h2>
+        <p>SAYU(사유)는 향수를 처음 접하는 사람을 위한 향 아카이브입니다. 어렵게 느껴지는 이름과 설명 대신, 지금의 분위기와 상황, 피하고 싶은 느낌만으로 자신에게 맞는 향을 찾도록 돕습니다.</p>
+        <p>지금은 열네 가지 향을 조용히 큐레이션하고 있지만, 앞으로는 옷과 뷰티, 일상의 감각까지 담는 라이프스타일 아카이브로 넓혀 갑니다. 언젠가는 직접 향을 블렌딩해 보는 DIY 키트와 작은 공방의 경험까지, ‘사유의 향’을 손에 쥘 수 있는 형태로 이어가고 싶습니다.</p>
+        <p>정보는 줄이고, 느낌은 더합니다.</p>
+        <p class="about__sign">SAYU — 사유 · A SCENT OF YOUR OWN REASON</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOURNAL ============ -->
+  <section class="journal" id="journal" aria-label="저널">
+    <div class="wrap">
+      <p class="eyebrow">JOURNAL</p>
+      <h2 class="journal__title">읽을거리</h2>
+      <ul class="journal__list">
+        <li>
+          <button type="button" class="journal__row" data-article="0">
+            <span class="jnum">01</span>
+            <span class="jmeta"><span class="jdate">2026.12.17</span><span class="jtitle">왜 우리는 향수의 이름을 먼저 말하지 않는가</span></span>
+            <span class="jarrow" aria-hidden="true">→</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="journal__row" data-article="1">
+            <span class="jnum">02</span>
+            <span class="jmeta"><span class="jdate">2026.12.17</span><span class="jtitle">흔한 향을 피한다는 것 — 좋은 향과 다른 향의 차이</span></span>
+            <span class="jarrow" aria-hidden="true">→</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="journal__row" data-article="2">
+            <span class="jnum">03</span>
+            <span class="jmeta"><span class="jdate">2026.12.17</span><span class="jtitle">30초, 네 가지 질문으로 향을 고르는 법</span></span>
+            <span class="jarrow" aria-hidden="true">→</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot__brand">SAYU</p>
+    <p class="foot__tag">LESS INFORMATION. MORE FEELING.</p>
+    <div class="foot__mid">
+      <span>사유 · A SCENT OF YOUR OWN REASON</span>
+      <nav aria-label="푸터 메뉴">
+        <a href="#test">SCENT TEST</a>
+        <a href="#journal">JOURNAL</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+    </div>
+    <p class="foot__note">이 아카이브는 에디토리얼 큐레이션으로 운영되며, 연결된 외부 스토어를 통해 구매가 이루어질 경우 제휴 수수료를 제공받을 수 있습니다.</p>
+    <p class="foot__copy">© 2026 SAYU ARCHIVE. ALL RIGHTS RESERVED.</p>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__panel" role="document">
+    <button type="button" class="modal__close" id="modalClose" aria-label="닫기">CLOSE ×</button>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- 데이터 ---------------- */
+  const STORE_BASE = 'https://www.musinsa.com/search/musinsa/integration?q=';
+
+  const PERFUMES = [
+    {
+      id:'mohave', brand:'BYREDO', name:'MOJAVE GHOST ABSOLU', alias:'THE QUIET ONE',
+      moods:['calm','clean'], weight:'balanced', occ:['daily','date','special'],
+      seasons:['all','fall','winter'], budget:4, price:'20만 원대 이상',
+      avoid:[], notes:'사포딜라 · 시더우드 · 머스크',
+      feeling:'마른 나무와 따뜻한 살결이 겹치는 듯한 느낌. 처음엔 담담하다가 시간이 지나면 피부에 스며든 부드러운 여운만 남습니다.',
+      moment:'매일, 가까이 마주하는 순간, 특별한 날',
+      longNote:'은은하게 오래 남아요 — 뿌린 뒤 5~6시간 정도',
+      img:'assets/mood-quiet.jpg', q:'바이레도 모하비 고스트'
+    },
+    {
+      id:'blacksaffron', brand:'BYREDO', name:'BLACK SAFFRON', alias:'THE MIDNIGHT',
+      moods:['intense','warm'], weight:'heavy', occ:['date','special'],
+      seasons:['fall','winter'], budget:4, price:'20만 원대 이상',
+      avoid:['headache'], notes:'블랙 샤프란 · 블랙 바이올렛 · 가죽',
+      feeling:'어두운 가죽 위에 후추를 톡 얹은 듯한 짙은 존재감. 저녁 공기 속에서 이름보다 분위기가 먼저 기억나는 향입니다.',
+      moment:'가까이 마주하는 순간, 기억하고 싶은 날',
+      longNote:'짙게 오래 남아요 — 뿌린 뒤 7시간 이상',
+      img:'assets/mood-deep.jpg', q:'바이레도 블랙 샤프란'
+    },
+    {
+      id:'oudwood', brand:'TOM FORD', name:'OUD WOOD', alias:'THE DEEP WOOD',
+      moods:['warm','calm','intense'], weight:'heavy', occ:['date','special','work'],
+      seasons:['fall','winter'], budget:4, price:'20만 원대 이상',
+      avoid:['stuffy'], notes:'로즈우드 · 카다몸 · 오드 앰버',
+      feeling:'깊은 나무결과 은은한 향신료가 천천히 번지는 느낌. 두꺼운 겨울 겉옷 안쪽에서 풍기는 단단한 향입니다.',
+      moment:'가까이 마주하는 순간, 기억하고 싶은 날, 학교·직장의 하루',
+      longNote:'깊게 오래 남아요 — 뿌린 뒤 7시간 이상',
+      img:'assets/mood-deep.jpg', q:'톰포드 오드 우드'
+    },
+    {
+      id:'thenoir29', brand:'LE LABO', name:'THÉ NOIR 29', alias:'THE DRY HOURS',
+      moods:['calm','warm'], weight:'balanced', occ:['date','daily','special'],
+      seasons:['all','fall','winter'], budget:4, price:'20만 원대 이상',
+      avoid:[], notes:'블랙 티 · 무화과 · 베티버',
+      feeling:'따뜻한 찻잔과 마른 풀 내음이 교차하는 느낌. 달지 않고 살짝 쌉싸름해서 오래 곁에 두기 좋습니다.',
+      moment:'매일, 가까이 마주하는 순간, 기억하고 싶은 날',
+      longNote:'은은하게 오래 남아요 — 뿌린 뒤 5~6시간 정도',
+      img:'assets/mood-quiet.jpg', q:'르라보 테 누아 29'
+    },
+    {
+      id:'grischarnel', brand:'BDK PARFUMS', name:'GRIS CHARNEL', alias:'THE SLOW SMOKE',
+      moods:['warm','calm'], weight:'balanced', occ:['date','work','daily'],
+      seasons:['all','fall','winter'], budget:4, price:'20만 원대 이상',
+      avoid:[], notes:'카다몸 · 블랙 티 · 샌달우드',
+      feeling:'피어난 듯 아닌 듯 향신료가 스치고, 크림처럼 부드러운 나무 향이 뒤따릅니다. 조용하지만 선이 또렷한 향.',
+      moment:'매일, 학교·직장의 하루, 가까이 마주하는 순간',
+      longNote:'은은하게 오래 남아요 — 뿌린 뒤 5~6시간 정도',
+      img:'assets/mood-deep.jpg', q:'BDK 그리 샤르넬'
+    },
+    {
+      id:'tamdao', brand:'DIPTYQUE', name:'TAM DAO', alias:'THE STILL ROOM',
+      moods:['calm','clean'], weight:'balanced', occ:['daily','work'],
+      seasons:['all','fall','winter'], budget:3, price:'10~20만 원대',
+      avoid:[], notes:'샌달우드 · 시더 · 로즈우드',
+      feeling:'크림처럼 부드러운 마른 나무 향. 단맛 없이 차분해서 사무실이나 교실에서도 부담이 적습니다.',
+      moment:'매일, 학교·직장의 하루',
+      longNote:'차분하게 오래 남아요 — 뿌린 뒤 4~5시간 정도',
+      img:'assets/mood-quiet.jpg', q:'딥디크 탐다오'
+    },
+    {
+      id:'tacit', brand:'AESOP', name:'TACIT', alias:'THE FRESH SIDE',
+      moods:['fresh','clean','calm'], weight:'light', occ:['daily','work'],
+      seasons:['spring','summer','all'], budget:3, price:'10~20만 원대',
+      avoid:[], notes:'유자 · 바질 · 베티버',
+      feeling:'새벽에 꺾은 풀잎처럼 산뜻한 시작. 뒤에 남는 은은한 나무 향이 깔끔함을 오래 붙잡아 줍니다.',
+      moment:'매일, 학교·직장의 하루',
+      longNote:'가볍게 퍼져요 — 뿌린 뒤 3~4시간 정도',
+      img:'assets/mood-fresh.jpg', q:'이솝 테싯'
+    },
+    {
+      id:'woodsage', brand:'JO MALONE', name:'WOOD SAGE & SEA SALT', alias:'THE SALT AIR',
+      moods:['fresh','clean','calm'], weight:'light', occ:['daily','work'],
+      seasons:['spring','summer','all'], budget:3, price:'10~20만 원대',
+      avoid:[], notes:'씨 솔트 · 세이지 · 암브레트',
+      feeling:'바닷바람에 말린 나뭇가지처럼 짭조름하고 담백한 느낌. 향수 같지 않은 자연스러운 공기 같은 향입니다.',
+      moment:'매일, 학교·직장의 하루',
+      longNote:'가볍게 퍼져요 — 뿌린 뒤 3~4시간 정도',
+      img:'assets/mood-fresh.jpg', q:'조말론 우드 세이지 앤 씨 솔트'
+    },
+    {
+      id:'lazysunday', brand:'MAISON MARGIELA', name:'LAZY SUNDAY MORNING', alias:'THE CLEAN SHEET',
+      moods:['clean','calm'], weight:'light', occ:['daily','work','date'],
+      seasons:['spring','summer','all'], budget:3, price:'10~20만 원대',
+      avoid:['common'], notes:'화이트 머스크 · 아이리스 · 배',
+      feeling:'갓 세탁해 말린 린넨처럼 깨끗하고 포근한 느낌. 누구와도 부딪히지 않는 부드러운 향.',
+      moment:'매일, 학교·직장의 하루, 가까이 마주하는 순간',
+      longNote:'가볍게 퍼져요 — 뿌린 뒤 3~4시간 정도',
+      img:'assets/mood-fresh.jpg', q:'메종 마르지엘라 레이지 선데이 모닝'
+    },
+    {
+      id:'chamo', brand:'TAMBURINS', name:'CHAMO', alias:'THE SOFT HERB',
+      moods:['calm','warm','clean'], weight:'balanced', occ:['daily','date'],
+      seasons:['all','fall','winter'], budget:2, price:'5~10만 원대',
+      avoid:[], notes:'카모마일 · 클라리세이지 · 블론드 우드',
+      feeling:'허브의 쌉쌀함과 부드러운 나무 향이 겹칩니다. 은은하게 번지는 온도감으로 가볍게 멋을 내고 싶을 때 좋습니다.',
+      moment:'매일, 가까이 마주하는 순간',
+      longNote:'은은하게 오래 남아요 — 뿌린 뒤 4~5시간 정도',
+      img:'assets/mood-quiet.jpg', q:'탬버린즈 카모'
+    },
+    {
+      id:'santalcream', brand:'NONFICTION', name:'SANTAL CREAM', alias:'THE WARM SANDAL',
+      moods:['warm','calm'], weight:'balanced', occ:['daily','work','date'],
+      seasons:['all','fall','winter'], budget:2, price:'5~10만 원대',
+      avoid:[], notes:'샌달우드 · 베티버 · 카다몸',
+      feeling:'따뜻한 샌달나무에 아주 얇은 향신료를 얹은 듯한 느낌. 포근한데 축축하지 않아 매일 손이 갑니다.',
+      moment:'매일, 학교·직장의 하루, 가까이 마주하는 순간',
+      longNote:'은은하게 오래 남아요 — 뿌린 뒤 4~5시간 정도',
+      img:'assets/mood-quiet.jpg', q:'논픽션 상탈 크림'
+    },
+    {
+      id:'cottonhug', brand:'FORMENT', name:'COTTON HUG', alias:'THE FIRST MORNING',
+      moods:['clean','fresh'], weight:'light', occ:['daily','work'],
+      seasons:['all','spring','summer'], budget:1, price:'5만 원 이하',
+      avoid:['common'], notes:'은방울꽃 · 코튼 머스크 · 샌달우드',
+      feeling:'방금 말린 셔츠와 비누 거품 같은 깨끗함. 부담 없이 매일 뿌리기 좋은 산뜻한 데일리 향입니다.',
+      moment:'매일, 학교·직장의 하루',
+      longNote:'가볍게 퍼져요 — 뿌린 뒤 2~3시간 정도',
+      img:'assets/mood-fresh.jpg', q:'포맨트 코튼 허그'
+    },
+    {
+      id:'sauvage', brand:'DIOR', name:'SAUVAGE', alias:'THE LOUD CLASSIC',
+      moods:['intense','fresh'], weight:'heavy', occ:['date','special'],
+      seasons:['all'], budget:3, price:'10~20만 원대',
+      avoid:['common','headache','stuffy'], notes:'베르가못 · 시추안 페퍼 · 앰브록산',
+      feeling:'강한 후추와 상쾌함이 단번에 번지는 존재감. 인기가 많지만 그만큼 거리에서 자주 마주치는 향입니다.',
+      moment:'가까이 마주하는 순간, 기억하고 싶은 날',
+      longNote:'짙게 오래 남아요 — 뿌린 뒤 6시간 이상',
+      img:'assets/mood-deep.jpg', q:'디올 소바쥬'
+    },
+    {
+      id:'bleudechanel', brand:'CHANEL', name:'BLEU DE CHANEL', alias:'THE BLUE CLASSIC',
+      moods:['calm','fresh','clean'], weight:'balanced', occ:['work','date'],
+      seasons:['all'], budget:3, price:'10~20만 원대',
+      avoid:['common'], notes:'자몽 · 인센스 · 샌달우드',
+      feeling:'시원한 감귤과 단단한 나무 향의 클래식한 조합. 어디서나 호감을 얻지만 주변과 겹치기 쉬운 향입니다.',
+      moment:'학교·직장의 하루, 가까이 마주하는 순간',
+      longNote:'은은하게 오래 남아요 — 뿌린 뒤 5~6시간 정도',
+      img:'assets/mood-quiet.jpg', q:'블루 드 샤넬'
+    }
+  ];
+
+  const STEPS = [
+    {
+      key:'moods', num:'01', tag:'MOOD', title:'어떤 분위기에 끌리나요?',
+      hint:'끌리는 분위기를 최대 2개까지 골라주세요.', max:2, required:true,
+      options:[
+        {v:'clean', t:'깨끗한', s:'갓 세탁한 옷처럼 맑은'},
+        {v:'warm', t:'따뜻한', s:'포근하게 감싸는 온기'},
+        {v:'calm', t:'차분한', s:'조용히 가라앉는 여운'},
+        {v:'fresh', t:'산뜻한', s:'숨이 트이는 상쾌함'},
+        {v:'intense', t:'강렬한', s:'한 번에 존재감을 남기는'}
+      ]
+    },
+    {
+      key:'weight', num:'02', tag:'WEIGHT', title:'어떤 무게가 좋나요?',
+      hint:'하나만 골라주세요.', max:1, required:true,
+      options:[
+        {v:'light', t:'가볍게', s:'공기처럼 얇고 산뜻하게'},
+        {v:'balanced', t:'균형 있게', s:'과하지 않게, 적당히'},
+        {v:'heavy', t:'묵직하게', s:'깊고 오래 남도록'}
+      ]
+    },
+    {
+      key:'occ', num:'03', tag:'OCCASION', title:'언제 사용하고 싶나요?',
+      hint:'최대 2개까지 고를 수 있어요.', max:2, required:true,
+      options:[
+        {v:'daily', t:'매일', s:'손이 가는 데일리'},
+        {v:'work', t:'학교·직장', s:'실내에서 부담 없이'},
+        {v:'date', t:'데이트', s:'가까이서 매력 있게'},
+        {v:'special', t:'특별한 날', s:'기억에 남을 존재감'}
+      ]
+    },
+    {
+      key:'avoid', num:'04', tag:'AVOID FILTER', title:'어떤 느낌은 피하고 싶나요?',
+      hint:'여러 개 골라도 되고, 원하지 않으면 건너뛰어도 괜찮아요.', max:99, required:false, aux:true,
+      options:[
+        {v:'headache', t:'머리 아픈 강한 향', s:'뿌리자마자 확 번지는'},
+        {v:'common', t:'길에서 너무 흔한 향', s:'어디서나 마주치는 대중적인'},
+        {v:'stuffy', t:'지나치게 무겁고 답답한 향', s:'숨 쉬기 어려울 만큼 짙은'}
+      ]
+    }
+  ];
+
+  const BUDGETS = [
+    {v:1, t:'5만 이하'}, {v:2, t:'5~10만'}, {v:3, t:'10~20만'}, {v:4, t:'20만 이상'}
+  ];
+  const SEASONS = [
+    {v:'spring', t:'봄'}, {v:'summer', t:'여름'}, {v:'fw', t:'가을·겨울'}, {v:'all', t:'사계절'}
+  ];
+
+  const MOOD_KO = {clean:'깨끗한', warm:'따뜻한', calm:'차분한', fresh:'산뜻한', intense:'강렬한'};
+  const MOOD_EN = {clean:'CLEAN', warm:'WARM', calm:'CALM', fresh:'FRESH', intense:'INTENSE'};
+  const WEIGHT_EN = {light:'LIGHT', balanced:'BALANCED', heavy:'DEEP'};
+  const WEIGHT_SENT = {light:'공기처럼 가볍게 스치는', balanced:'과하지 않게 균형 잡힌', heavy:'깊고 오래 남는'};
+  const OCC_EN = {daily:'DAILY', work:'WORK', date:'DATE', special:'SPECIAL'};
+  const OCC_KO = {daily:'매일의 공기', work:'학교와 직장의 하루', date:'가까이 마주하는 순간', special:'기억하고 싶은 날'};
+  const AVOID_KO = {headache:'머리 아픈 강한 향', common:'길에서 너무 흔한 향', stuffy:'지나치게 무겁고 답답한 향'};
+
+  const ARTICLES = [
+    {
+      num:'01', date:'2026.12.17', title:'왜 우리는 향수의 이름을 먼저 말하지 않는가',
+      body:[
+        '향수를 처음 고르는 사람 앞에는 늘 낯선 이름의 벽이 서 있습니다. 우디, 머스크, 앰버 같은 단어들은 향을 설명하기보다, 아직 맡아보지 못한 것을 먼저 재단합니다.',
+        'SAYU는 순서를 바꿔 보았습니다. 이름 대신 ‘깨끗한’, ‘따뜻한’, ‘차분한’처럼 이미 알고 있는 감각을 먼저 묻습니다. 향은 결국 설명보다 먼저 느껴지는 것이니까요.',
+        '그래서 질문에도, 추천 이유에도 브랜드나 제품 이름은 등장하지 않습니다. 대신 어떤 공기인지, 얼마나 오래 곁에 남는지를 일상의 언어로 적었습니다.',
+        '정보는 줄이고, 느낌은 더합니다. LESS INFORMATION. MORE FEELING.'
+      ]
+    },
+    {
+      num:'02', date:'2026.12.17', title:'흔한 향을 피한다는 것 — 좋은 향과 다른 향의 차이',
+      body:[
+        '좋은 향은 많지만, 나만의 향은 적습니다. 길을 걷다 세 번쯤 스치고 지나가는 향은 분명 호감을 얻었지만, 동시에 누군가의 이름이 되지 못한 향이기도 합니다.',
+        'SAYU의 네 번째 질문은 그래서 ‘피하고 싶은 느낌’을 묻습니다. 머리 아픈 강한 향, 길에서 너무 흔한 향, 지나치게 무겁고 답답한 향 — 이 세 가지를 고르면, 해당되는 향은 후보에서 조용히 빠집니다.',
+        '필터는 부정이 아니라 선택의 폭을 좁히는 일입니다. 무엇을 원하지 않는지 알면, 남은 향이 훨씬 선명해집니다.'
+      ]
+    },
+    {
+      num:'03', date:'2026.12.17', title:'30초, 네 가지 질문으로 향을 고르는 법',
+      body:[
+        '첫 번째 질문은 분위기입니다. 깨끗한, 따뜻한, 차분한, 산뜻한, 강렬한 가운데 최대 두 개를 고릅니다.',
+        '두 번째는 무게감, 세 번째는 상황입니다. 가볍게 스치는지, 과하지 않게 균형 잡혔는지, 깊게 오래 남는지를 고르면 향의 윤곽이 잡힙니다.',
+        '마지막은 피하고 싶은 느낌입니다. 건너뛰어도 괜찮고, 아래 작은 선택에서 예산 구간과 계절감을 덧붙일 수 있습니다.',
+        '네 번의 선택이 끝나면 어울리는 향 세 가지와, 왜 그 향이 당신에게 맞는지를 일상의 언어로 보여드립니다.'
+      ]
+    }
+  ];
+
+  /* ---------------- 상태 ---------------- */
+  const state = {step:0, moods:[], weight:null, occ:[], avoid:[], budget:null, season:null};
+
+  /* ---------------- DOM ---------------- */
+  const siteHead = document.getElementById('siteHead');
+  const quizEl = document.getElementById('quiz');
+  const stepBody = document.getElementById('stepBody');
+  const stepNum = document.getElementById('stepNum');
+  const stepTag = document.getElementById('stepTag');
+  const progressBar = document.getElementById('progressBar');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const testSection = document.getElementById('test');
+  const resultSection = document.getElementById('result');
+  const resultBody = document.getElementById('resultBody');
+  const modal = document.getElementById('modal');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalClose');
+
+  /* ---------------- 헤더 스크롤 상태 ---------------- */
+  function onScroll(){
+    siteHead.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.72);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------------- 질문 렌더 ---------------- */
+  function selectionArray(key){
+    if (key === 'weight') return state.weight ? [state.weight] : [];
+    return state[key];
+  }
+
+  function renderStep(){
+    const s = STEPS[state.step];
+    quizEl.classList.toggle('is-avoid', s.key === 'avoid');
+    stepNum.textContent = s.num;
+    stepTag.textContent = s.tag;
+    progressBar.style.width = (((state.step + 1) / STEPS.length) * 100) + '%';
+
+    const sel = selectionArray(s.key);
+    let html = '<h3 class="qtitle" id="qTitle">' + s.title + '</h3>';
+    html += '<p class="qhint">' + s.hint + '</p>';
+    html += '<div class="opts" role="group" aria-labelledby="qTitle">';
+    s.options.forEach(function(o){
+      const on = sel.indexOf(o.v) >= 0;
+      html += '<button type="button" class="opt' + (on ? ' selected' : '') + '" data-key="' + s.key + '" data-val="' + o.v + '" aria-pressed="' + on + '">'
+        + '<span class="opt__main">'
+        + '<span class="opt__row"><span class="dot" aria-hidden="true">·</span><span class="opt__t">' + o.t + '</span></span>'
+        + '<span class="opt__s">' + o.s + '</span>'
+        + '</span>'
+        + '<span class="opt__arrow" aria-hidden="true">→</span>'
+        + '</button>';
+    });
+    html += '</div>';
+
+    if (s.aux) {
+      html += '<div class="aux">';
+      html += '<div class="aux__grp" role="group" aria-label="예산 구간"><span class="aux__label">BUDGET — 예산 구간 (선택)</span>';
+      BUDGETS.forEach(function(b){
+        const on = state.budget === b.v;
+        html += '<button type="button" class="aux__opt' + (on ? ' selected' : '') + '" data-aux="budget" data-val="' + b.v + '" aria-pressed="' + on + '">' + b.t + '</button>';
+      });
+      html += '</div>';
+      html += '<div class="aux__grp" role="group" aria-label="계절감"><span class="aux__label">SEASON — 계절감 (선택)</span>';
+      SEASONS.forEach(function(x){
+        const on = state.season === x.v;
+        html += '<button type="button" class="aux__opt' + (on ? ' selected' : '') + '" data-aux="season" data-val="' + x.v + '" aria-pressed="' + on + '">' + x.t + '</button>';
+      });
+      html += '</div>';
+      html += '</div>';
+    }
+
+    stepBody.innerHTML = html;
+    stepBody.style.animation = 'none';
+    void stepBody.offsetWidth;
+    stepBody.style.animation = '';
+
+    prevBtn.disabled = state.step === 0;
+    nextBtn.disabled = s.required && sel.length === 0;
+    prevBtn.textContent = '← 이전';
+    nextBtn.textContent = state.step === STEPS.length - 1 ? '향 찾기 →' : '다음 →';
+  }
+
+  function toggleOption(key, val){
+    const s = STEPS[state.step];
+    if (key === 'weight') {
+      state.weight = (state.weight === val) ? null : val;
+    } else {
+      const arr = state[key];
+      const i = arr.indexOf(val);
+      if (i >= 0) {
+        arr.splice(i, 1);
+      } else {
+        arr.push(val);
+        if (arr.length > s.max) arr.shift();
+      }
+    }
+    renderStep();
+  }
+
+  function toggleAux(kind, val){
+    if (kind === 'budget') {
+      const v = Number(val);
+      state.budget = (state.budget === v) ? null : v;
+    } else {
+      state.season = (state.season === val) ? null : val;
+    }
+    renderStep();
+  }
+
+  stepBody.addEventListener('click', function(e){
+    const opt = e.target.closest('.opt');
+    if (opt) { toggleOption(opt.dataset.key, opt.dataset.val); return; }
+    const aux = e.target.closest('.aux__opt');
+    if (aux) { toggleAux(aux.dataset.aux, aux.dataset.val); }
+  });
+
+  prevBtn.addEventListener('click', function(){
+    if (state.step > 0) { state.step--; renderStep(); }
+  });
+
+  nextBtn.addEventListener('click', function(){
+    const s = STEPS[state.step];
+    if (s.required && selectionArray(s.key).length === 0) return;
+    if (state.step < STEPS.length - 1) {
+      state.step++;
+      renderStep();
+    } else {
+      showResult();
+    }
+  });
+
+  /* ---------------- 추천 로직 ---------------- */
+  const WEIGHT_IDX = {light:0, balanced:1, heavy:2};
+
+  function isExcluded(p, avoidSet){
+    if (avoidSet.has('headache') && p.avoid.indexOf('headache') >= 0) return true;
+    if (avoidSet.has('common') && p.avoid.indexOf('common') >= 0) return true;
+    if (avoidSet.has('stuffy') && (p.weight === 'heavy' || p.avoid.indexOf('stuffy') >= 0)) return true;
+    return false;
+  }
+
+  function recommend(){
+    const avoidSet = new Set(state.avoid);
+    const excluded = PERFUMES.filter(function(p){ return isExcluded(p, avoidSet); });
+    const pool = PERFUMES.filter(function(p){ return !isExcluded(p, avoidSet); });
+
+    const scored = pool.map(function(p){
+      let s = 0;
+      const moodHits = p.moods.filter(function(m){ return state.moods.indexOf(m) >= 0; }).length;
+      s += moodHits * 26;
+      if (state.moods.length === 2 && moodHits === 2) s += 12;
+      if (moodHits === 0) s -= 22;
+
+      const wd = Math.abs(WEIGHT_IDX[p.weight] - WEIGHT_IDX[state.weight]);
+      s += wd === 0 ? 34 : (wd === 1 ? 10 : -30);
+
+      const occHits = p.occ.filter(function(o){ return state.occ.indexOf(o) >= 0; }).length;
+      s += occHits * 16;
+      if (occHits === 0) s -= 8;
+
+      if (state.budget) {
+        const bd = Math.abs(p.budget - state.budget);
+        s += bd === 0 ? 16 : (bd === 1 ? 6 : -10);
+      }
+      if (state.season) {
+        let match;
+        if (state.season === 'all' || p.seasons.indexOf('all') >= 0) {
+          match = true;
+        } else if (state.season === 'fw') {
+          match = p.seasons.indexOf('fall') >= 0 || p.seasons.indexOf('winter') >= 0;
+        } else {
+          match = p.seasons.indexOf(state.season) >= 0;
+        }
+        s += match ? 10 : -6;
+      }
+      return {p:p, score:s};
+    }).sort(function(a, b){ return b.score - a.score; });
+
+    // 서로 다른 무드 이미지가 겹치지 않도록 우선 선택
+    const chosen = [];
+    for (let i = 0; i < scored.length && chosen.length < 3; i++) {
+      if (chosen.length === 0) { chosen.push(scored[i]); continue; }
+      const imgUsed = chosen.some(function(c){ return c.p.img === scored[i].p.img; });
+      if (!imgUsed) chosen.push(scored[i]);
+    }
+    if (chosen.length < 3) {
+      for (let i = 0; i < scored.length && chosen.length < 3; i++) {
+        if (chosen.indexOf(scored[i]) < 0) chosen.push(scored[i]);
+      }
+    }
+    return {picks: chosen.map(function(c){ return c.p; }), excluded: excluded, poolSize: pool.length, scores: scored};
+  }
+
+  function summaryHeadline(moods){
+    const has = function(m){ return moods.indexOf(m) >= 0; };
+    if (has('intense') && (has('warm') || has('calm'))) return '당신의 취향은 조용히, 그러나 강렬합니다.';
+    if (has('intense')) return '당신의 취향은 한 번에 분위기를 바꿉니다.';
+    if (has('warm') && has('calm')) return '당신의 취향은 조용하지만 온기가 있습니다.';
+    if (has('fresh') && has('clean')) return '당신의 취향은 가볍고 맑게 스며듭니다.';
+    if (has('warm') && has('clean')) return '당신의 취향은 깨끗하지만 포근합니다.';
+    if (has('calm') && has('clean')) return '당신의 취향은 조용하지만 선명합니다.';
+    if (has('warm')) return '당신의 취향은 포근하게 오래 남습니다.';
+    if (has('fresh')) return '당신의 취향은 산뜻하게 스쳐 갑니다.';
+    if (has('calm')) return '당신의 취향은 담담하게 가라앉습니다.';
+    if (has('clean')) return '당신의 취향은 맑고 깨끗하게 빛납니다.';
+    return '당신의 취향은 담백하게 빛납니다.';
+  }
+
+  function summaryBody(){
+    const moodTxt = state.moods.map(function(m){ return MOOD_KO[m]; }).join('·');
+    const occTxt = state.occ.map(function(o){ return OCC_KO[o]; }).join(', ');
+    return moodTxt + ' 분위기를 먼저 느끼고, ' + WEIGHT_SENT[state.weight] + ' 향을 좋아합니다. ' + occTxt + '에 어울리는 향을 찾고 있네요.';
+  }
+
+  function storeUrl(p){ return STORE_BASE + encodeURIComponent(p.q); }
+
+  function avoidHtml(res){
+    if (!state.avoid.length) {
+      return '<p class="avoid-selected">필터를 사용하지 않았습니다 — 모든 향을 열어두었습니다.</p>'
+        + '<p class="avoid-excluded">NO FILTER — ' + res.poolSize + ' SCENTS IN CONSIDERATION</p>';
+    }
+    const selTxt = state.avoid.map(function(a){ return AVOID_KO[a]; }).join(' · ');
+    let ex;
+    if (res.excluded.length) {
+      ex = '<p class="avoid-excluded is-active">EXCLUDED — ' + res.excluded.map(function(p){ return p.brand + ' ' + p.name; }).join(' · ') + '</p>';
+    } else {
+      ex = '<p class="avoid-excluded">선택하신 기준에 걸린 향은 없었습니다.</p>';
+    }
+    return '<p class="avoid-selected">' + selTxt + '</p>' + ex;
+  }
+
+  function showResult(){
+    const res = recommend();
+    const p1 = res.picks[0];
+    const rest = res.picks.slice(1);
+    const keywords = state.moods.map(function(m){ return MOOD_EN[m]; })
+      .concat([WEIGHT_EN[state.weight]])
+      .concat(state.occ.map(function(o){ return OCC_EN[o]; })).join(' · ');
+
+    let html = '';
+    html += '<div class="result-head reveal">'
+      + '<p class="eyebrow">YOUR PERSONAL SCENT PROFILE</p>'
+      + '<h2 class="result-title" id="resultTitle">' + summaryHeadline(state.moods) + '</h2>'
+      + '<p class="result-sub">' + summaryBody() + '</p>'
+      + '<p class="keywords">' + keywords + '</p>'
+      + '</div>';
+
+    if (p1) {
+      html += '<article class="best reveal">'
+        + '<figure class="best__img"><img src="' + p1.img + '" alt="' + p1.alias + ' 무드 이미지" /></figure>'
+        + '<div class="best__col">'
+        + '<p class="eyebrow">01 BEST MATCH</p>'
+        + '<p class="alias">' + p1.alias + '</p>'
+        + '<p class="pbrand">' + p1.brand + '</p>'
+        + '<h3 class="pname">' + p1.name + '</h3>'
+        + '<hr class="hair" />'
+        + '<p class="feeling">' + p1.feeling + '</p>'
+        + '<p class="spec"><span>가격 구간</span><b>' + p1.price + '</b></p>'
+        + '<p class="spec"><span>어울리는 순간</span><b>' + p1.moment + '</b></p>'
+        + '<a class="btn-buy" href="' + storeUrl(p1) + '" target="_blank" rel="noopener noreferrer">구매처 보기</a>'
+        + '<p class="btn-note">MUSINSA 검색 결과로 이동합니다.</p>'
+        + '</div>'
+        + '</article>';
+    }
+
+    if (rest.length) {
+      html += '<div class="also reveal">'
+        + '<p class="eyebrow">02 · 03 — ALSO FOR YOU</p>'
+        + '<div class="also__grid">';
+      rest.forEach(function(p, i){
+        html += '<article class="also__card">'
+          + '<figure class="also__img"><img src="' + p.img + '" alt="' + p.alias + ' 무드 이미지" loading="lazy" /></figure>'
+          + '<p class="eyebrow also__num">' + (i === 0 ? '02' : '03') + '</p>'
+          + '<p class="alias alias--sm">' + p.alias + '</p>'
+          + '<p class="pbrand">' + p.brand + '</p>'
+          + '<h3 class="pname pname--sm">' + p.name + '</h3>'
+          + '<p class="feeling feeling--sm">' + p.feeling + '</p>'
+          + '<p class="price-sm">' + p.price + '</p>'
+          + '<button type="button" class="link-btn" data-detail="' + p.id + '">VIEW DETAILS →</button>'
+          + '</article>';
+      });
+      html += '</div></div>';
+    }
+
+    html += '<section class="avoid-box reveal" aria-label="적용된 기피 필터">'
+      + '<div class="avoid-head"><span class="avoid-mark" aria-hidden="true"></span><span class="eyebrow">YOUR AVOID FILTER</span><span class="avoid-state">' + (state.avoid.length ? 'ACTIVE' : 'NONE') + '</span></div>'
+      + avoidHtml(res)
+      + '</section>';
+
+    html += '<div class="result-actions reveal"><button type="button" class="text-btn" id="retryBtn">다시 찾기 ↺</button></div>';
+    html += '<p class="affiliate reveal">이 아카이브는 에디토리얼 큐레이션으로 운영되며, 연결된 외부 스토어를 통해 구매가 이루어질 경우 제휴 수수료를 제공받을 수 있습니다.</p>';
+
+    resultBody.innerHTML = html;
+
+    resultSection.hidden = false;
+    testSection.hidden = true;
+
+    const reveals = resultBody.querySelectorAll('.reveal');
+    requestAnimationFrame(function(){
+      reveals.forEach(function(el, i){
+        el.style.transitionDelay = (i * 80) + 'ms';
+        el.classList.add('in');
+      });
+    });
+
+    window.scrollTo({top: Math.max(0, resultSection.getBoundingClientRect().top + window.scrollY - 68), behavior:'smooth'});
+  }
+
+  resultBody.addEventListener('click', function(e){
+    const detailBtn = e.target.closest('[data-detail]');
+    if (detailBtn) { openDetail(detailBtn.dataset.detail); return; }
+    if (e.target.closest('#retryBtn')) { resetQuiz(); }
+  });
+
+  function resetQuiz(){
+    state.step = 0; state.moods = []; state.weight = null; state.occ = [];
+    state.avoid = []; state.budget = null; state.season = null;
+    resultSection.hidden = true;
+    testSection.hidden = false;
+    renderStep();
+    window.scrollTo({top: Math.max(0, testSection.getBoundingClientRect().top + window.scrollY - 68), behavior:'smooth'});
+  }
+
+  /* ---------------- 모달 ---------------- */
+  let lastFocus = null;
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalClose.focus();
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  function openDetail(id){
+    const p = PERFUMES.filter(function(x){ return x.id === id; })[0];
+    if (!p) return;
+    modalBody.innerHTML = '<div class="m-detail">'
+      + '<figure class="m-img"><img src="' + p.img + '" alt="' + p.alias + ' 무드 이미지" /></figure>'
+      + '<div class="m-info">'
+      + '<p class="eyebrow">' + p.alias + '</p>'
+      + '<p class="pbrand" style="margin-top:12px">' + p.brand + '</p>'
+      + '<h3 class="m-title" id="modalTitle">' + p.name + '</h3>'
+      + '<hr class="hair" />'
+      + '<p class="m-feeling">' + p.feeling + '</p>'
+      + '<div class="m-specs">'
+      + '<p><span>가격 구간</span><b>' + p.price + '</b></p>'
+      + '<p><span>어울리는 순간</span><b>' + p.moment + '</b></p>'
+      + '<p><span>잔향</span><b>' + p.longNote + '</b></p>'
+      + '<p><span>참고 기록</span><b>' + p.notes + '</b></p>'
+      + '</div>'
+      + '<a class="link-btn link-btn--block" href="' + storeUrl(p) + '" target="_blank" rel="noopener noreferrer">구매처 보기 ↗</a>'
+      + '<p class="btn-note">MUSINSA 검색 결과로 이동합니다. · ‘참고 기록’은 향을 이해하기 위한 보조 정보입니다.</p>'
+      + '</div>'
+      + '</div>';
+    openModal();
+  }
+
+  document.querySelectorAll('.journal__row').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const a = ARTICLES[Number(btn.dataset.article)];
+      if (!a) return;
+      modalBody.innerHTML = '<article class="m-article">'
+        + '<p class="eyebrow">JOURNAL · ' + a.num + '</p>'
+        + '<h3 id="modalTitle">' + a.title + '</h3>'
+        + '<p class="m-date">' + a.date + ' — SAYU ARCHIVE</p>'
+        + '<hr class="hair" />'
+        + a.body.map(function(t){ return '<p class="body-p">' + t + '</p>'; }).join('')
+        + '</article>';
+      openModal();
+    });
+  });
+
+  /* ---------------- 내비: 결과 화면에서 SCENT TEST 클릭 시 질문 복원 ---------------- */
+  document.querySelectorAll('a[href="#test"]').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (testSection.hidden) {
+        testSection.hidden = false;
+      }
+    });
+  });
+
+  /* ---------------- 시작 ---------------- */
+  renderStep();
+})();
+</script>
+</body>
+</html>
